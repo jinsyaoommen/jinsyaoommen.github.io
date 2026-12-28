@@ -1,0 +1,82 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { recipes } from '../../../data/recipes';
+const categories = ['Kerala & Indian', 'Mediterranean', 'Asian', 'Everyday Meals', 'Sides', 'Baking & Desserts'];
+---
+<Layout title="Recipes | Jinsy Oommen" description="A personal collection of recipes, from Kerala cooking to everyday dinners and baking.">
+  <section class="recipes">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/favorites">Interests</a><span aria-hidden="true">/</span><span>Recipes</span></nav>
+    <h1>Recipes</h1>
+    <p class="intro">A collection of recipes I've explored for everyday meals, gatherings and baking.</p>
+    <div class="filters" role="search" aria-label="Filter recipes">
+      <div><label for="recipe-search">Search recipes</label><input id="recipe-search" type="search" placeholder="Recipe or ingredient" autocomplete="off" /></div>
+      <div><label for="recipe-category">Category</label><select id="recipe-category"><option value="">All categories</option>{categories.map(c => <option value={c}>{c}</option>)}</select></div>
+    </div>
+    <p id="recipe-count" class="count" aria-live="polite">{recipes.length} recipes</p>
+    <div class="recipe-list">
+      {categories.map(category => (
+        <section class="category" data-category={category}>
+          <h2>{category}</h2>
+          <div class="cards">
+            {recipes.filter(r => r.category === category).map(r => <a class="recipe-card" href={`/favorites/recipes/${r.slug}/`} data-search={`${r.title} ${r.description} ${r.ingredients.flatMap(g=>g.items).join(' ')}`.toLowerCase()}>
+              <h3>{r.title}</h3>
+              <p>{r.description}</p>
+              <span class="meta">{r.yield} · {r.time}</span>
+              {r.variations && <span class="make-ahead">Same-day &amp; make-ahead</span>}
+            </a>)}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p id="recipe-empty" hidden>No recipes match your search.</p>
+  </section>
+</Layout>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#recipe-search');
+  const category = document.querySelector<HTMLSelectElement>('#recipe-category');
+  const count = document.querySelector('#recipe-count');
+  const empty = document.querySelector<HTMLElement>('#recipe-empty');
+  function filter() {
+    const terms = (search?.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const selected = category?.value || '';
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('.category').forEach(group => {
+      let visible = 0;
+      group.querySelectorAll<HTMLElement>('.recipe-card').forEach(card => {
+        const matches = (!selected || selected === group.dataset.category) && terms.every(term => (card.dataset.search || '').includes(term));
+        card.hidden = !matches;
+        if (matches) { visible++; total++; }
+      });
+      group.hidden = visible === 0;
+    });
+    if (count) count.textContent = total + (total === 1 ? ' recipe' : ' recipes');
+    if (empty) empty.hidden = total !== 0;
+  }
+  search?.addEventListener('input', filter);
+  category?.addEventListener('change', filter);
+</script>
+<style>
+  .recipes{max-width:860px;margin:0 auto;padding:2.75rem 2rem 5rem}
+  .crumb{display:flex;gap:.6rem;align-items:center;font-size:.83rem;color:#777;margin-bottom:1.7rem}
+  .crumb a{color:var(--site-accent);text-decoration:none}
+  .crumb a:hover{text-decoration:underline}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2rem,3vw,2.55rem);letter-spacing:-.025em;line-height:1.23;margin-bottom:.85rem}
+  .intro{font-size:1.05rem;line-height:1.75;color:var(--site-muted);margin-bottom:2rem}
+  .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:1rem;padding:1.2rem 0;border-top:1px solid var(--site-hairline);border-bottom:1px solid var(--site-hairline)}
+  label{font-size:.8rem;font-weight:500;display:block;margin-bottom:.4rem}
+  input,select{width:100%;border:1px solid #ccc;background:white;color:var(--site-ink);border-radius:4px;font:inherit;font-size:.92rem;padding:.65rem .75rem;min-height:43px}
+  input:focus-visible,select:focus-visible{outline:2px solid var(--site-accent);outline-offset:2px}
+  .count{font-size:.8rem;color:var(--site-muted);margin-top:1rem}
+  .category{margin-top:2.3rem}
+  .category h2{font-family:Georgia,'Times New Roman',serif;font-size:1.45rem;font-weight:400;margin-bottom:.65rem}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--site-hairline);column-gap:1.6rem}
+  .recipe-card{display:flex;flex-direction:column;align-items:flex-start;padding:1.15rem .1rem 1.25rem;text-decoration:none;border-bottom:1px solid var(--site-hairline);color:inherit;gap:.5rem}
+  .recipe-card:hover{background:var(--site-soft)}
+  .recipe-card h3{font-size:1.06rem;font-weight:600;line-height:1.4;color:var(--site-ink)}
+  .recipe-card p{font-size:.9rem;line-height:1.6;color:var(--site-muted);flex:1}
+  .meta{font-size:.76rem;color:#666}
+  .make-ahead{font-size:.73rem;font-weight:500;color:var(--site-accent);margin-top:.2rem}
+  [hidden]{display:none!important}
+  #recipe-empty{padding:2rem 0;color:var(--site-muted)}
+  @media(max-width:600px){.recipes{padding:2rem 1.25rem 4rem}.filters{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+</style>
