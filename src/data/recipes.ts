@@ -832,5 +832,65 @@ export const recipes: Recipe[] = [
         "instructions": "For a cold fermentation, use ½ tsp active dry yeast instead of 2¼ tsp. Mix and knead, then cover and refrigerate the dough for 12–24 hours. Divide and let warm and relax at room temperature for about an hour before shaping and baking. This is an adaptation of the quick dough."
       }
     ]
+  },
+  {
+    "slug": "buttermilk-biscuits-and-spicy-italian-sausage-gravy",
+    "title": "Buttermilk Biscuits & Spicy Italian Sausage Gravy",
+    "category": "Everyday Meals",
+    "yield": "8–10 biscuits with gravy",
+    "time": "40–50 min",
+    "description": "Flaky, buttery homemade biscuits with creamy gravy made from spicy Italian sausage instead of breakfast sausage.",
+    "ingredients": [
+      {
+        "name": "Buttermilk biscuits",
+        "items": [
+          "2½ cups all-purpose flour (300 g)",
+          "1 tbsp baking powder",
+          "½ tsp baking soda",
+          "1 tsp salt",
+          "2 tsp sugar",
+          "½ cup (1 stick) very cold unsalted butter",
+          "1 cup cold buttermilk",
+          "2 tbsp melted butter, for brushing"
+        ]
+      },
+      {
+        "name": "Spicy Italian sausage gravy",
+        "items": [
+          "1 lb spicy Italian sausage, casings removed if needed",
+          "3 tbsp all-purpose flour",
+          "2½–3 cups milk",
+          "Butter, if needed",
+          "Freshly ground black pepper, to taste",
+          "Salt, to taste"
+        ]
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Line a baking sheet with parchment paper.",
+      "Whisk together the flour, baking powder, baking soda, salt and sugar. Grate the cold or frozen butter into the flour and toss to coat.",
+      "Add cold buttermilk and gently stir just until a shaggy dough forms. Turn onto a lightly floured surface, pat flat and fold it over itself 2–3 times. Pat to about 1 inch thick.",
+      "Cut biscuits with a 2½-inch cutter, pressing straight down without twisting. Place on the baking sheet and chill for 10–15 minutes.",
+      "Brush the tops lightly with some of the melted butter. Bake for 15–18 minutes until golden. Brush with the remaining melted butter after baking.",
+      "While the biscuits bake, brown the spicy Italian sausage in a skillet over medium heat, breaking it into small crumbles, until cooked through.",
+      "Keep about 3 tablespoons of sausage drippings in the skillet with the meat; add butter if needed to make up the difference. Sprinkle the flour over the sausage and cook, stirring, for 1–2 minutes.",
+      "Gradually stir in 2½ cups milk, scraping up the browned bits. Simmer gently for 5–8 minutes, stirring regularly, until creamy and thickened. Add more milk as needed to reach the desired consistency.",
+      "Season with black pepper and taste before adding salt, since Italian sausage is already well seasoned. Split the warm biscuits and spoon the gravy over them."
+    ],
+    "notes": [
+      "Homemade buttermilk: Add 1 tablespoon white vinegar or lemon juice to a measuring cup. Add cold 2% milk to the 1-cup mark, stir and let stand for 5–10 minutes. For a richer version, replace 2 tablespoons of the milk with heavy cream. Keep cold until using.",
+      "Keep the butter and dough cold, and do not overwork the dough. The folds create flaky layers.",
+      "The spicy Italian sausage gives the gravy its own seasoning and heat, so additional red pepper flakes are optional."
+    ],
+    "variations": [
+      {
+        "title": "Make right away",
+        "instructions": "Prepare and bake the biscuits as written, making the gravy while they are in the oven."
+      },
+      {
+        "title": "Make ahead",
+        "instructions": "Freeze the cut, unbaked biscuits on a tray, then transfer to a freezer bag. Bake straight from frozen at 425°F, allowing a few extra minutes until golden. Make the gravy ahead and refrigerate, then reheat gently with a splash of milk until hot."
+      }
+    ]
   }
 ];
