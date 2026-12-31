@@ -6,19 +6,25 @@ export function getStaticPaths() {
   return recipes.map(recipe => ({ params: { slug: recipe.slug }, props: { recipe } }));
 }
 const { recipe } = Astro.props as { recipe: Recipe };
+const featured = recipe.slug === "gooey-cinnamon-rolls";
+const photo = recipe.photo;
 ---
-<Layout title={`${recipe.title} | Recipes | Jinsy Oommen`} description={recipe.description}>
-  <article class="recipe">
+<Layout title={`${recipe.title} | Recipes | Jinsy Oommen`} description={recipe.description} image={photo?.src}>
+  <article class:list={["recipe", { featured }]}>
     <nav class="crumb" aria-label="Breadcrumb"><a href="/favorites">Interests</a><span aria-hidden="true">/</span><a href="/favorites/recipes">Recipes</a><span aria-hidden="true">/</span><span>{recipe.title}</span></nav>
-    <header>
+    <header class:list={["recipe-header", { "has-photo": photo }]}>
+      <div class="recipe-intro">
       <span class="category">{recipe.category}</span>
       <h1>{recipe.title}</h1>
       <p class="description">{recipe.description}</p>
-      <div class="summary"><div><span>Yield</span><strong>{recipe.yield}</strong></div><div><span>Approx. time</span><strong>{recipe.time}</strong></div><button id="print-recipe" type="button">Print recipe</button></div>
+      <div class="summary"><div><span>Yield</span><strong>{recipe.yield}</strong></div><div><span>Approx. time</span><strong>{recipe.time}</strong></div>{featured ? <div><span>Oven</span><strong>350°F</strong></div> : <button id="print-recipe" type="button">Print recipe</button>}</div>
+      {featured && <div class="recipe-actions"><a class="jump" href="#ingredients">Jump to recipe <span aria-hidden="true">↓</span></a><button id="print-recipe" type="button">Print recipe</button></div>}
+      </div>
+      {photo && <figure class="recipe-photo"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" decoding="async" /></figure>}
     </header>
     {recipe.variations && <div class="variations"><h2>Timing options</h2>{recipe.variations.map(v => <section><h3>{v.title}</h3><p>{v.instructions}</p></section>)}</div>}
     <div class="recipe-body">
-      <section class="ingredients"><h2>Ingredients</h2>{recipe.ingredients.map(group=> <div class="ingredient-group">{recipe.ingredients.length > 1 && <h3>{group.name}</h3>}<ul>{group.items.map(item=><li><label><input type="checkbox" /><span>{item}</span></label></li>)}</ul></div>)}</section>
+      <section class="ingredients" id="ingredients"><h2>Ingredients</h2>{recipe.ingredients.map(group=> <div class="ingredient-group">{recipe.ingredients.length > 1 && <h3>{group.name}</h3>}<ul>{group.items.map(item=><li><label><input type="checkbox" /><span>{item}</span></label></li>)}</ul></div>)}</section>
       <section class="method"><h2>Instructions</h2><ol>{recipe.steps.map(step=><li>{step}</li>)}</ol></section>
     </div>
     {recipe.notes.length > 0 && <section class="notes"><h2>Notes</h2><ul>{recipe.notes.map(note => <li>{note}</li>)}</ul></section>}
@@ -52,5 +58,37 @@ const { recipe } = Astro.props as { recipe: Recipe };
   .variations section+section{margin-top:1rem;border-top:1px solid var(--site-hairline);padding-top:.4rem}
   .notes ul{padding-left:1.2rem}.notes li+li{margin-top:.5rem}.back{display:inline-block;margin-top:2.3rem;font-size:.9rem}
   @media(max-width:650px){.recipe{padding:2rem 1.25rem 4rem}.recipe-body{grid-template-columns:1fr;gap:2rem}.summary{gap:1rem}.summary button{margin-left:0}}
-  @media print{.recipe{padding:0;max-width:none}.crumb,.back,button,:global(.editorial-site-header){display:none!important}.recipe-body{grid-template-columns:1fr 1.5fr;gap:1.25rem}.variations,.notes{break-inside:avoid}.ingredients input{display:none}}
+  .featured{--recipe-ink:#3c2d24;--recipe-accent:#805334;--recipe-paper:#fbf6ef;--recipe-rule:#e9dfd2;max-width:1060px;color:var(--recipe-ink)}
+  .featured .recipe-header{padding:clamp(1.5rem,4vw,3.2rem);background:var(--recipe-paper);border:1px solid var(--recipe-rule);border-radius:16px;overflow:hidden}
+  .featured .has-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.9fr);align-items:stretch;gap:2.5rem;padding:0}
+  .featured .has-photo .recipe-intro{padding:clamp(1.5rem,4vw,3rem) 0 clamp(1.5rem,4vw,3rem) clamp(1.5rem,4vw,3rem);align-self:center}
+  .featured .category{color:var(--recipe-accent);font-weight:600;letter-spacing:.11em;font-size:.72rem}
+  .featured h1{font-size:clamp(2.7rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.045em;margin:.8rem 0 1.2rem}
+  .featured .description{font-size:1.06rem;color:#6d5c50;max-width:36ch;margin-bottom:1.6rem}
+  .featured .summary{border-color:var(--recipe-rule);gap:1.15rem 1.9rem;align-items:flex-start;padding:1.15rem 0}
+  .featured .summary span{color:#755f50}.featured .summary strong{font-size:1rem;font-weight:600}
+  .recipe-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.4rem}
+  .featured .jump,.featured button{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;padding:.7rem 1rem;border-radius:6px;border:1px solid var(--recipe-accent);font:inherit;font-size:.85rem;font-weight:500;text-decoration:none;margin:0}
+  .featured .jump{background:var(--recipe-accent);color:white}.featured .jump:hover{background:#62402a}
+  .featured button{background:transparent;color:var(--recipe-accent)}.featured button:hover{background:#f0e5d6}
+  .featured :is(button,.jump,input):focus-visible{outline:2px solid var(--recipe-accent);outline-offset:3px}
+  .recipe-photo{margin:0;min-width:0;background:#e9dfd2;display:flex;min-height:0}.recipe-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;aspect-ratio:4/5}
+  .featured h2{font-size:1.85rem;letter-spacing:-.02em}
+  .featured .variations{background:transparent;border:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
+  .featured .variations h2{grid-column:1/-1;margin-bottom:.1rem}
+  .featured .variations section{border:1px solid var(--recipe-rule);border-radius:10px;background:var(--recipe-paper);padding:1.3rem 1.4rem;margin:0}
+  .featured .variations h3{font-size:1.08rem;margin:0 0 .55rem;color:var(--recipe-accent)}
+  .featured .recipe-body{grid-template-columns:minmax(0,0.9fr) minmax(0,1.25fr);align-items:start;gap:2.5rem;margin-top:2.5rem}
+  .featured .ingredients{background:var(--recipe-paper);border-radius:12px;border:1px solid var(--recipe-rule);padding:1.5rem;scroll-margin-top:1rem}
+  .featured .ingredients h3{font-size:.93rem;color:var(--recipe-accent);margin:1.15rem 0 .65rem}
+  .featured .ingredient-group+.ingredient-group{border-top:1px solid var(--recipe-rule);margin-top:1.1rem}
+  .featured .ingredients label{gap:.7rem;align-items:flex-start;min-height:26px;line-height:1.55}
+  .featured .ingredients input{width:17px;height:17px;margin-top:3px;accent-color:var(--recipe-accent)}
+  .featured .method ol{list-style:none;counter-reset:step;padding:0}
+  .featured .method li{counter-increment:step;position:relative;padding:0 0 1.25rem 3rem;margin:0 0 1.25rem;border-bottom:1px solid var(--recipe-rule);line-height:1.75;color:var(--recipe-ink)}
+  .featured .method li:last-child{border-bottom:0;margin-bottom:0}
+  .featured .method li::before{content:counter(step);position:absolute;left:0;top:0;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--recipe-paper);color:var(--recipe-accent);font-weight:600;font-size:.87rem}
+  .featured .notes{background:var(--recipe-paper);border-color:var(--recipe-accent);border-radius:0 8px 8px 0}
+  @media(max-width:760px){.featured .has-photo{grid-template-columns:1fr;gap:0}.featured .has-photo .recipe-intro{padding:1.6rem}.featured .recipe-photo img{aspect-ratio:4/3;max-height:440px}.featured .recipe-body{grid-template-columns:1fr;gap:2rem}.featured .variations{grid-template-columns:1fr}.featured h1{font-size:clamp(2.5rem,9vw,3.7rem)}}
+  @media print{.recipe{padding:0;max-width:none}.crumb,.back,button,:global(.editorial-site-header){display:none!important}.recipe-body{grid-template-columns:1fr 1.5fr;gap:1.25rem}.variations,.notes{break-inside:avoid}.ingredients input{display:none}.featured .recipe-header,.featured .ingredients,.featured .variations section,.featured .notes{padding:0;background:none;border:0;border-radius:0}.featured .has-photo{display:block}.featured .has-photo .recipe-intro{padding:0}.featured h1{font-size:28pt}.featured .recipe-photo,.featured .recipe-actions{display:none!important}.featured .recipe-body{grid-template-columns:1fr 1.45fr;gap:1.25rem}.featured .method li{padding-left:1.6rem;margin-bottom:.6rem;padding-bottom:.6rem;break-inside:avoid}.featured .method li::before{width:1.3rem;height:1.3rem}.featured .variations{gap:1rem}.featured .notes{break-inside:avoid}}
 </style>

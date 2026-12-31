@@ -8,6 +8,7 @@ export interface Recipe {
   ingredients: { name: string; items: string[] }[];
   steps: string[];
   notes: string[];
+  photo?: { src: string; alt: string; width: number; height: number };
   variations?: { title: string; instructions: string }[];
 }
 export const recipes: Recipe[] = [
@@ -581,6 +582,7 @@ export const recipes: Recipe[] = [
   },
   {
     "slug": "gooey-cinnamon-rolls",
+    "photo": { "src": "/recipes/cinnamon-rolls.webp", "alt": "Homemade cinnamon rolls with golden swirls covered in cream cheese frosting", "width": 750, "height": 1000 },
     "title": "Extra-Gooey Cinnamon Rolls",
     "category": "Baking & Desserts",
     "yield": "18 rolls",
